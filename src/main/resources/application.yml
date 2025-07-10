@@ -4,6 +4,7 @@ spring:
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:postgres}
     hikari:
+      pool-name: kinopoisk-pool
       maximum-pool-size: 10
       minimum-idle: 2
       connection-timeout: 30000
@@ -30,3 +31,8 @@ management:
   metrics:
     tags:
       application: kinopoisk-api
+  observations:
+    http:
+      server:
+        requests:
+          enabled: true
